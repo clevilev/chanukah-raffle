@@ -147,7 +147,10 @@ body.embed .card{box-shadow:0 8px 20px rgba(8,19,46,.12)}
     snoqualmie:  { name: 'Snoqualmie Menorah Lighting', when: 'Monday, December 7 \u00b7 6:30 PM',         draw: 'Winner drawn live after the menorah lighting' },
     sammamish:   { name: 'Sammamish Menorah Lighting',  when: 'Tuesday, December 8 \u00b7 6:30 PM',        draw: 'Winner drawn live after the menorah lighting' },
     ckids:       { name: 'CKids Chanukah LIT!',         when: 'Wednesday, December 9 \u00b7 4:30\u20136:30 PM', draw: 'Winner drawn live at the event' },
-    northbend:   { name: 'North Bend Menorah Lighting', when: 'Thursday, December 10 \u00b7 6:30 PM',      draw: 'Winner drawn live after the menorah lighting' }
+    northbend:   { name: 'North Bend Menorah Lighting', when: 'Thursday, December 10 \u00b7 6:30 PM',      draw: 'Winner drawn live after the menorah lighting' },
+    // Spare slots: fill in name/when, then remove "draft: true" so they show in the event dropdown
+    eventseven:  { name: 'Chanukah Event 7',            when: 'Date and time TBA',                   draw: 'Winner drawn live at the event', draft: true },
+    eventeight:  { name: 'Chanukah Event 8',            when: 'Date and time TBA',                   draw: 'Winner drawn live at the event', draft: true }
   };
   const evParam = (new URLSearchParams(location.search).get('event') || '').toLowerCase();
   const EVENT = EVENTS[evParam] ? evParam : '';
@@ -160,7 +163,7 @@ body.embed .card{box-shadow:0 8px 20px rgba(8,19,46,.12)}
     document.title = 'The Chanukah Raffle \u00b7 ' + ev.name;
   } else {
     // No event in the link: let people pick theirs
-    Object.keys(EVENTS).forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = EVENTS[k].name + ' \u2014 ' + EVENTS[k].when; $('eventSel').appendChild(o); });
+    Object.keys(EVENTS).filter(k => !EVENTS[k].draft).forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = EVENTS[k].name + ' \u2014 ' + EVENTS[k].when; $('eventSel').appendChild(o); });
     $('pickWrap').style.display = 'block';
   }
   // Inside an iframe (or ?embed=1): show just the card so it sits on the landing page
